@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "aegis-client",
+  "version": "${version}",
+  "name": "Aegis Client",
+  "description": "纯客户端战斗与视觉辅助：杀戮光环（含隔墙档）、水桶激流飞行、鞘翅换胸甲、基岩版搭路、自选生物高光边线、玩家定位条位置、投掷物落点预览，ESC 设置面板。",
+  "authors": [
+    "Aegis"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.aegis.client.AegisClient"
+    ]
+  },
+  "mixins": [
+    {
+      "config": "aegis-client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21"
+  }
+}
