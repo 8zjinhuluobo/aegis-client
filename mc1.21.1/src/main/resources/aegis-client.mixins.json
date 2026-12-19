@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "package": "dev.aegis.client.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "EntityGlowMixin",
+    "GameMenuScreenMixin",
+    "InGameHudMixin",
+    "MinecraftClientMixin",
+    "ScreenInvoker",
+    "ScreenPauseMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
