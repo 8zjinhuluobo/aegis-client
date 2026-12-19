@@ -69,7 +69,9 @@ public class AegisConfigScreen extends Screen {
         addDrawableChild(toggle(left, top + 66, 196, "隔墙攻击（不转视角）", () -> cfg.killAura.wallAttack, v -> cfg.killAura.wallAttack = v));
         addDrawableChild(new ConfigSlider(left + 204, top + 66, 196, 20, "隔墙范围", 1.0D, 6.0D,
                 () -> cfg.killAura.wallRange, v -> cfg.killAura.wallRange = v, false));
-        top += 90;
+        addDrawableChild(toggle(left, top + 92, 408, "界面打开时继续攻击（背包/ESC 也照打）",
+                () -> cfg.killAura.keepOnScreen, v -> cfg.killAura.keepOnScreen = v));
+        top += 116;
 
         // 水桶激流
         addDrawableChild(toggle(left, top + 14, 196, "水桶激流飞行", () -> cfg.riptide.enabled, v -> cfg.riptide.enabled = v));
@@ -249,7 +251,7 @@ public class AegisConfigScreen extends Screen {
         int y = 44;
         if (tab == TAB_COMBAT) {
             drawSection(context, "杀戮光环", y);
-            y += 90;
+            y += 116;
             drawSection(context, "水桶激流", y);
             y += 40;
             drawSection(context, "鞘翅换甲", y);
