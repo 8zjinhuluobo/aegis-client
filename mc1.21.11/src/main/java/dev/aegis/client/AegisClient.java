@@ -29,6 +29,14 @@ public final class AegisClient implements ClientModInitializer {
             return;
         }
         if (mc.currentScreen != null) {
+            // 界面打开时只允许杀戮光环继续（可开关），其余模块一律停手。
+            if (AegisConfig.get().killAura.keepOnScreen) {
+                try {
+                    KillAura.tick(mc);
+                } catch (Throwable t) {
+                    LOGGER.error("Aegis killaura tick error", t);
+                }
+            }
             return;
         }
         try {

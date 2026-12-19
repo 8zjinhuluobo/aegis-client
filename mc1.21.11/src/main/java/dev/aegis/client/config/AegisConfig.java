@@ -90,6 +90,8 @@ public final class AegisConfig {
         public boolean players = true;
         public boolean mobs = true;
         public boolean onlyWeapon = true;
+        /** 打开任意界面（背包/ESC/设置）时杀戮光环继续生效。 */
+        public boolean keepOnScreen = true;
         /** 自定义格数内无视视线、不转视角直接攻击。 */
         public boolean wallAttack = false;
         public double wallRange = 3.0;
