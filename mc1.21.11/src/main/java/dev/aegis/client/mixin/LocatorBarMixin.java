@@ -6,7 +6,9 @@ import net.minecraft.client.gui.hud.bar.LocatorBar;
 import net.minecraft.client.util.Window;
 import org.spongepowered.asm.mixin.Mixin;
 
-/** 1.21.11 原生已有玩家定位条，这里只改它的位置，不重复绘制。 */
+/**
+ * 1.21.11 原生已有玩家定位条（Locator Bar），这里只改它的位置，不重复绘制。
+ */
 @Mixin(LocatorBar.class)
 public abstract class LocatorBarMixin implements Bar {
     @Override

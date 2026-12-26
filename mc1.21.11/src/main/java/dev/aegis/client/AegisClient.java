@@ -28,6 +28,11 @@ public final class AegisClient implements ClientModInitializer {
             Scaffold.reset();
             return;
         }
+        if (Boolean.getBoolean("aegis.debug") && mc.player.age % 20 == 0) {
+            LOGGER.info("[Aegis] screen={} riptide={} wet={} flying={} gliding={}", mc.currentScreen,
+                    AegisConfig.get().riptide.enabled, mc.player.isTouchingWaterOrRain(),
+                    mc.player.getAbilities().flying, mc.player.isGliding());
+        }
         if (mc.currentScreen != null) {
             // 界面打开时只允许杀戮光环继续（可开关），其余模块一律停手。
             if (AegisConfig.get().killAura.keepOnScreen) {

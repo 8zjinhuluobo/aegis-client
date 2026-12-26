@@ -8,6 +8,7 @@ import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.decoration.ArmorStandEntity;
+import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.util.math.Vec3d;
@@ -88,7 +89,7 @@ public final class ElytraSwap {
         }
     }
 
-    private static boolean isWeaponHeld(net.minecraft.entity.player.PlayerEntity player, String mode) {
+    private static boolean isWeaponHeld(PlayerEntity player, String mode) {
         ItemStack stack = player.getMainHandStack();
         boolean mace = stack.isOf(Items.MACE);
         boolean trident = stack.isOf(Items.TRIDENT);

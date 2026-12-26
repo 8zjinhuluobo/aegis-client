@@ -117,11 +117,14 @@ public final class AegisConfig {
 
     public static class HighlightSettings {
         public boolean enabled = false;
+        /** 逗号分隔的实体 ID，例如 minecraft:zombie,minecraft:skeleton。 */
         public String entities = "minecraft:zombie,minecraft:skeleton,minecraft:creeper";
+        /** 边线颜色，0xRRGGBB。 */
         public int color = 0x35E0FF;
     }
 
     public static class LocatorSettings {
+        /** 定位条位置：VANILLA / TOP / TOP_LEFT / TOP_RIGHT / BOTTOM_LEFT / CUSTOM。 */
         public String anchor = "VANILLA";
         public double x = 0.5D;
         public double y = 0.82D;

@@ -295,7 +295,9 @@ public class AegisConfigScreen extends Screen {
 
     @Override
     public boolean shouldPause() {
-        return true;
+        // 开了“界面打开时继续攻击”就别暂停世界，否则在单人里看不到效果。
+        AegisConfig.KillAuraSettings cfg = AegisConfig.get().killAura;
+        return !(cfg.enabled && cfg.keepOnScreen);
     }
 
     private static class ConfigSlider extends SliderWidget {

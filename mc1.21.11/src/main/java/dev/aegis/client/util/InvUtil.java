@@ -5,14 +5,15 @@ import net.minecraft.component.type.ItemEnchantmentsComponent;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.enchantment.Enchantments;
+import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.AxeItem;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.item.MaceItem;
 import net.minecraft.item.TridentItem;
-import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.registry.tag.ItemTags;
+import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.screen.PlayerScreenHandler;
 import net.minecraft.screen.slot.SlotActionType;
 
@@ -74,6 +75,11 @@ public final class InvUtil {
         return stack.getItem() instanceof net.minecraft.item.BlockItem;
     }
 
+    /**
+     * Swaps the chest slot (which must hold an elytra) with a matching chestplate from the inventory.
+     * Uses three pickup clicks on the player's own screen handler, which is exactly what the vanilla
+     * inventory screen does, so it is accepted by unmodded servers.
+     */
     public static boolean swapElytraToChestplate(PlayerEntity player) {
         return swapChest(player, InvUtil::isElytra, InvUtil::isChestplate);
     }
