@@ -6,25 +6,32 @@ import net.minecraft.client.gui.Click;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.GameMenuScreen;
 import net.minecraft.client.gui.widget.ClickableWidget;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.text.Text;
+
+import java.lang.reflect.Method;
 
 public class AegisMenuWidget extends ClickableWidget {
     private static final int WIDTH = 178;
-    private static final int HEIGHT = 128;
+    private static final int BASE_HEIGHT = 128;
+    private static final int HEIGHT = BASE_HEIGHT;
     private static final int TITLE_HEIGHT = 20;
     private static final int ROW_HEIGHT = 17;
     private static final int ROW_START = 24;
 
     private final GameMenuScreen screen;
+    /** 金胡萝卜的工具包 (MM) 入口：仅在检测到 mm 模组时出现，作为 mod 管理面板收纳入口。 */
+    private final boolean toolkitAvailable = FabricLoader.getInstance().isModLoaded("mm");
+    private final int panelHeight = BASE_HEIGHT + (FabricLoader.getInstance().isModLoaded("mm") ? ROW_HEIGHT : 0);
     private boolean dragging;
     private double dragOffsetX;
     private double dragOffsetY;
 
     public AegisMenuWidget(GameMenuScreen screen) {
-        super(0, 0, WIDTH, HEIGHT, Text.empty());
+        super(0, 0, WIDTH, BASE_HEIGHT, Text.empty());
         this.screen = screen;
         this.setWidth(WIDTH);
-        this.setHeight(HEIGHT);
+        this.setHeight(panelHeight);
         this.applyPosition();
     }
 
@@ -42,7 +49,7 @@ public class AegisMenuWidget extends ClickableWidget {
         }
         int y = (int) Math.round(menu.y * sh);
         this.setX(clamp(x, 0, Math.max(0, sw - WIDTH)));
-        this.setY(clamp(y, 0, Math.max(0, sh - HEIGHT)));
+        this.setY(clamp(y, 0, Math.max(0, sh - panelHeight)));
     }
 
     @Override
@@ -51,7 +58,7 @@ public class AegisMenuWidget extends ClickableWidget {
         int x = getX();
         int y = getY();
         int right = x + WIDTH;
-        int bottom = y + HEIGHT;
+        int bottom = y + panelHeight;
 
         context.fill(x, y, right, bottom, 0xE812151B);
         context.fill(x, y, right, y + TITLE_HEIGHT, 0xFF1B2230);
@@ -59,7 +66,7 @@ public class AegisMenuWidget extends ClickableWidget {
         drawBorder(context, x, y, right - x, bottom - y, 0xFF3A4553);
 
         context.drawTextWithShadow(mc.textRenderer, Text.literal("AEGIS 客户端"), x + 8, y + 6, 0xFF79E6F2);
-        context.drawTextWithShadow(mc.textRenderer, Text.literal("v1.0"), right - 26, y + 6, 0xFF67788C);
+        context.drawTextWithShadow(mc.textRenderer, Text.literal("v1.1"), right - 26, y + 6, 0xFF67788C);
 
         AegisConfig cfg = AegisConfig.get();
         drawRow(context, mc, 0, "杀戮光环", cfg.killAura.enabled, x, y, mouseX, mouseY);
@@ -71,6 +78,17 @@ public class AegisMenuWidget extends ClickableWidget {
         context.fill(x + 6, dividerY, right - 6, dividerY + 1, 0xFF2B3442);
 
         int settingsY = dividerY + 4;
+        if (toolkitAvailable) {
+            int kitY = dividerY + 4;
+            boolean hoveredKit = mouseX >= x && mouseX < right && mouseY >= kitY && mouseY < kitY + ROW_HEIGHT;
+            if (hoveredKit) {
+                context.fill(x + 3, kitY, right - 3, kitY + ROW_HEIGHT, 0x3337C6DC);
+            }
+            context.drawTextWithShadow(mc.textRenderer, Text.literal("金胡萝卜的工具包"), x + 10, kitY + 4,
+                    hoveredKit ? 0xFFFFFFFF : 0xFF79E6F2);
+            context.drawTextWithShadow(mc.textRenderer, Text.literal(">"), right - 14, kitY + 4, 0xFF7D8A9C);
+            settingsY = kitY + ROW_HEIGHT;
+        }
         boolean hoveredSettings = mouseX >= x && mouseX < right && mouseY >= settingsY && mouseY < settingsY + ROW_HEIGHT;
         if (hoveredSettings) {
             context.fill(x + 3, settingsY, right - 3, settingsY + ROW_HEIGHT, 0x3337C6DC);
@@ -128,11 +146,30 @@ public class AegisMenuWidget extends ClickableWidget {
 
         int dividerY = y + ROW_START + 4 * ROW_HEIGHT + 2;
         int settingsY = dividerY + 4;
+        if (toolkitAvailable) {
+            int kitY = dividerY + 4;
+            if (mouseY >= kitY && mouseY < kitY + ROW_HEIGHT) {
+                openToolkit(screen);
+                return true;
+            }
+            settingsY = kitY + ROW_HEIGHT;
+        }
         if (mouseY >= settingsY && mouseY < settingsY + ROW_HEIGHT) {
             MinecraftClient.getInstance().setScreen(new AegisConfigScreen(screen));
             return true;
         }
         return true;
+    }
+
+    /** 通过反射调用 MM 的入口，避免 Aegis 对 mm 产生编译期依赖。 */
+    private static void openToolkit(GameMenuScreen parent) {
+        try {
+            Class<?> client = Class.forName("dev.mm.MMClient");
+            Method m = client.getMethod("openConfigScreen", net.minecraft.client.gui.screen.Screen.class);
+            m.invoke(null, parent);
+        } catch (Throwable t) {
+            net.minecraft.client.MinecraftClient.getInstance().setScreen(parent);
+        }
     }
 
     @Override
@@ -141,7 +178,7 @@ public class AegisMenuWidget extends ClickableWidget {
             int newX = (int) Math.round(click.x() - dragOffsetX);
             int newY = (int) Math.round(click.y() - dragOffsetY);
             setX(clamp(newX, 0, Math.max(0, screen.width - WIDTH)));
-            setY(clamp(newY, 0, Math.max(0, screen.height - HEIGHT)));
+            setY(clamp(newY, 0, Math.max(0, screen.height - panelHeight)));
             return true;
         }
         return super.mouseDragged(click, offsetX, offsetY);
@@ -164,7 +201,7 @@ public class AegisMenuWidget extends ClickableWidget {
     @Override
     public boolean isMouseOver(double mouseX, double mouseY) {
         return mouseX >= getX() && mouseX < getX() + WIDTH
-                && mouseY >= getY() && mouseY < getY() + HEIGHT;
+                && mouseY >= getY() && mouseY < getY() + panelHeight;
     }
 
     private static void drawBorder(DrawContext context, int x, int y, int width, int height, int color) {
